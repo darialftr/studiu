@@ -39,7 +39,7 @@ body{margin:0;min-height:100%;display:grid;place-items:center;background:var(--p
 .sh.open,.big.open{display:flex}.sh>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
 .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:3cqmin}
 .hd h2{margin:0;font-size:max(20px,4.6cqmin);font-weight:700}
-.link{background:none;border:0;color:var(--actfg);font:600 max(16px,3cqmin) inherit;font-family:inherit;cursor:pointer;padding:1cqmin}
+.link{background:none;border:0;color:var(--actfg);font:600 max(16px,3cqmin) inherit;font-family:inherit;cursor:pointer;padding:1cqmin}\n#shX{font-size:26px;font-weight:400;line-height:1;padding:2px 7px}
 .row{display:flex;gap:2cqmin;margin-bottom:2cqmin}
 .in{flex:1;min-width:0;border:0;border-radius:3cqmin;background:var(--tile);color:var(--fg);font:max(16px,3.2cqmin) inherit;font-family:inherit;padding:2.4cqmin 3cqmin;outline:none;-webkit-user-select:text;user-select:text}
 .pill{border:0;border-radius:3cqmin;background:var(--actfg);color:var(--scr);font:600 max(16px,3cqmin) inherit;font-family:inherit;padding:0 4cqmin;cursor:pointer}
@@ -73,7 +73,7 @@ li.d .chk{background:var(--actfg);border-color:var(--actfg);color:var(--scr)}
 <div class="dev"><div class="scr">
   <div class="grid" id="grid"></div>
   <div class="sh" id="sh">
-    <div class="hd"><h2 id="shT"></h2><button class="link" id="shX">Gata</button></div>
+    <div class="hd"><h2 id="shT"></h2><button class="link" id="shX" aria-label="Închide">×</button></div>
     <div id="boxT">
       <div class="row"><input class="in" id="new" placeholder="Task nou" aria-label="Task nou"><button class="pill" id="add">Adaugă</button></div>
       <ul id="list"></ul>
