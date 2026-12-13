@@ -8,13 +8,16 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Studiu">
+<meta name="theme-color" content="#ff7aa8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 :root{--pg:#fff7fa;--ring:#ffd1e1;--scr:#fff7fa;--tile:#ffeaf1;--act:#ffd1e1;--actfg:#d6336c;--fg:#3b2430;--mute:#a58796;--line:#f6d9e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#241219;--ring:#3a1f2b;--scr:#241219;--tile:#3a1f2b;--act:#6b2a47;--actfg:#ffb3cf;--fg:#ffeef4;--mute:#c49aab;--line:#4d2a3a}}
 :root[data-theme="dark"]{--pg:#241219;--ring:#3a1f2b;--scr:#241219;--tile:#3a1f2b;--act:#6b2a47;--actfg:#ffb3cf;--fg:#ffeef4;--mute:#c49aab;--line:#4d2a3a}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100%;display:grid;place-items:center;background:var(--pg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
+body{margin:0;min-height:100%;display:grid;place-items:center;background:var(--pg);color:var(--fg);font-family:ui-rounded,"SF Pro Rounded","Avenir Next",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
 .dev{width:100vw;height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));background:var(--scr);container-type:size}
 .scr{position:relative;width:100%;height:100%;padding:3cqmin;overflow:hidden}
 .grid{display:grid;grid-template:repeat(3,1fr)/repeat(4,1fr);gap:2.4cqmin;height:100%}@media(max-aspect-ratio:1/1){.grid{grid-template:repeat(4,1fr)/repeat(3,1fr)}}
@@ -48,11 +51,19 @@ li.d .chk{background:var(--actfg);border-color:var(--actfg);color:var(--scr)}
 .x{background:none;border:0;color:var(--mute);font-size:max(22px,4cqmin);cursor:pointer;padding:0 1cqmin}
 .empty{color:var(--mute);text-align:center;padding:5cqmin 0;font-size:max(16px,3cqmin)}
 .bar{height:6px;border-radius:3px;background:var(--actfg);min-width:3px;margin-top:5px}
-.big{flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(165deg,#ffb3c7,#ff7aa8 52%,#c58bff);color:#fff;text-align:center;cursor:pointer}
-#bc{font-size:30cqmin;font-weight:700;letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
-#bd{font-size:3.8cqmin;font-weight:500;margin-top:1.5cqmin;text-transform:capitalize}
-#bt{font-size:7cqmin;font-weight:300;margin-top:3cqmin;font-variant-numeric:tabular-nums;min-height:8cqmin}
+.big{flex-direction:column;align-items:center;justify-content:center;padding-top:8cqh;background:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.2)),url(bg.jpg) center/cover no-repeat,linear-gradient(165deg,#ffb3c7,#ff7aa8 52%,#c58bff);color:#fff;text-align:center;cursor:pointer;text-shadow:0 1px 14px rgba(0,0,0,.22)}
+#bc{font-size:30cqmin;font-weight:600;letter-spacing:-.03em;line-height:1;color:rgba(255,255,255,.95);font-variant-numeric:tabular-nums}
+.big.tm #bc{font-size:22cqmin}
+#bd{font-size:3.8cqmin;font-weight:500;margin-top:.8cqmin;text-transform:capitalize}
+#bt{font-size:8cqmin;font-weight:500;margin-top:2cqmin;font-variant-numeric:tabular-nums}#bt:empty{display:none}
 #bx{font-size:3.2cqmin;font-weight:500;opacity:.85;margin-top:1cqmin}
+.bl{position:absolute;top:3cqmin;left:3cqmin;width:min(46cqmin,40cqw);max-height:36cqh;display:none;flex-direction:column;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:4.5cqmin;padding:2.4cqmin;text-align:left;text-shadow:none;cursor:default}
+.bl h3{margin:0 0 1cqmin;font-size:max(14px,2.6cqmin);font-weight:700}
+.bl ul{overflow:auto;-webkit-overflow-scrolling:touch;margin:0}
+.bl li{border:0;padding:1cqmin 0;font-size:max(14px,2.8cqmin);gap:1.6cqmin;color:#fff;cursor:pointer}
+.bl li.d span{color:rgba(255,255,255,.6)}
+.bl .chk{width:3.4cqmin;height:3.4cqmin;min-width:22px;min-height:22px;border-color:rgba(255,255,255,.9);color:#fff;pointer-events:none}
+.bl li.d .chk{background:#fff;color:#d6336c;border-color:#fff}
 </style>
 </head>
 <body>
@@ -71,7 +82,7 @@ li.d .chk{background:var(--actfg);border-color:var(--actfg);color:var(--scr)}
     </div>
     <div id="boxS"><ul id="stl"></ul></div>
   </div>
-  <div class="big" id="big"><div id="bc">--:--</div><div id="bd"></div><div id="bt"></div><div id="bx"></div></div>
+  <div class="big" id="big"><div class="bl" id="btk"><h3 id="bh">Azi</h3><ul id="bl"></ul></div><div id="bc">--:--</div><div id="bt"></div><div id="bd"></div><div id="bx"></div></div>
 </div></div>
 <script>
 (function(){
@@ -118,7 +129,7 @@ function tick(){
   var d=new Date(),h=d.getHours(),m=d.getMinutes();
   $('hh').setAttribute('transform','rotate('+((h%12)*30+m*.5)+' 50 50)');
   $('mh').setAttribute('transform','rotate('+(m*6)+' 50 50)');
-  $('bc').textContent=pad(h)+':'+pad(m);
+  paintBig();
   $('bd').textContent=d.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'});
 }
 tick();setInterval(function(){tick();drawEx()},10000);
@@ -145,11 +156,12 @@ function drawWeek(){
 
 // Timer
 var S=ld('tm',{end:0,key:''}),iv=null,M={f25:{m:25,f:1,n:'Focus',l:'25 min'},b5:{m:5,f:0,n:'Pauză',l:'5 min'},f50:{m:50,f:1,n:'Focus',l:'50 min'},f90:{m:90,f:1,n:'Focus',l:'90 min'},b15:{m:15,f:0,n:'Pauză',l:'15 min'},sim:{m:180,f:1,n:'Simulare',l:'3 ore'}};
-function fmt(s){return pad(Math.floor(s/60))+':'+pad(s%60)}
+function fmt(s){var h=Math.floor(s/3600);s%=3600;var m=Math.floor(s/60);return (h?h+':'+pad(m):pad(m))+':'+pad(s%60)}
+function paintBig(){var d=new Date(),on=S&&S.end,left=on?Math.max(0,Math.round((S.end-Date.now())/1000)):0,tm=pad(d.getHours())+':'+pad(d.getMinutes());$('bc').textContent=on?fmt(left):tm;$('bt').textContent=on?tm:'';$('big').classList.toggle('tm',!!on)}
 function upd(){
   var left=S.end?Math.max(0,Math.round((S.end-Date.now())/1000)):0;
   for(var k in M){var on=S.end&&S.key===k;setT(k,M[k].n,on?fmt(left):M[k].l,on)}
-  $('bt').textContent=S.end?fmt(left):'';
+  paintBig();
   if(S.end&&left<=0)finish();
 }
 function run(){clearInterval(iv);iv=setInterval(upd,500);upd()}
@@ -176,7 +188,14 @@ function draw(){
   e.querySelector('small').textContent=n?'Atinge ca să bifezi':'Bravo!';e.classList.toggle('on',!n);
   $('list').innerHTML=tasks.length?tasks.map(function(t,i){return '<li class="'+(t.done?'d':'')+'"><button class="chk" data-t="'+i+'" aria-label="Bifează">'+(t.done?'✓':'')+'</button><span>'+esc(t.text)+'</span><button class="x" data-d="'+i+'" aria-label="Șterge">×</button></li>'}).join(''):'<div class="empty">Nimic planificat. Adaugă primul task.</div>';
 }
-function save(){sv('tasks',tasks);draw()}
+function drawBig(){
+  var left=tasks.filter(function(t){return !t.done}).length;
+  $('btk').style.display=tasks.length?'flex':'none';
+  $('bh').textContent='Azi · '+(left?left+' rămase':'gata');
+  $('bl').innerHTML=tasks.map(function(t,i){return '<li data-t="'+i+'" class="'+(t.done?'d':'')+'"><button class="chk" aria-label="Bifează">'+(t.done?'✓':'')+'</button><span>'+esc(t.text)+'</span></li>'}).join('');
+}
+$('btk').addEventListener('click',function(e){e.stopPropagation();var li=e.target.closest('li');if(!li)return;var i=li.getAttribute('data-t');tasks[i].done=!tasks[i].done;save()});
+function save(){sv('tasks',tasks);draw();drawBig()}
 function add(){var v=$('new').value.trim();if(!v)return;tasks.push({text:v,done:false});$('new').value='';save()}
 $('add').onclick=add;
 $('new').addEventListener('keydown',function(e){if(e.key==='Enter')add()});
@@ -205,7 +224,8 @@ $('grid').addEventListener('click',function(e){
 var idle;
 function bump(){clearTimeout(idle);idle=setTimeout(function(){if(!$('sh').classList.contains('open'))showBig()},120000)}
 document.addEventListener('pointerdown',function(){bump();wake()});
-bump();wake();draw();drawEx();drawStat();
+bump();wake();draw();drawBig();drawEx();drawStat();paintBig();
+try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')}catch(e){}
 })();
 </script>
 </body>
