@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Studiu</title>
+<meta name="claude:search" content="Un ecran în stil HomePod cu afișaj, pe tot iPad-ul, făcut pentru o elevă de clasa a XII-a: ceas analogic, sesiuni de studiu Focus și pauză, numărătoare inversă până la simularea și examenele de bacalaureat, lista de task-uri a zilei și statistica orelor de studiu. Design curat, în nuanțe de roz, în stil Apple.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studiu">
+<style>
+:root{--pg:#fff7fa;--ring:#ffd1e1;--scr:#fff7fa;--tile:#ffeaf1;--act:#ffd1e1;--actfg:#d6336c;--fg:#3b2430;--mute:#a58796;--line:#f6d9e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--pg:#241219;--ring:#3a1f2b;--scr:#241219;--tile:#3a1f2b;--act:#6b2a47;--actfg:#ffb3cf;--fg:#ffeef4;--mute:#c49aab;--line:#4d2a3a}}
+:root[data-theme="dark"]{--pg:#241219;--ring:#3a1f2b;--scr:#241219;--tile:#3a1f2b;--act:#6b2a47;--actfg:#ffb3cf;--fg:#ffeef4;--mute:#c49aab;--line:#4d2a3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;display:grid;place-items:center;background:var(--pg);color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;-webkit-user-select:none;user-select:none}
+.dev{width:100vw;height:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));background:var(--scr);container-type:size}
+.scr{position:relative;width:100%;height:100%;padding:3cqmin;overflow:hidden}
+.grid{display:grid;grid-template:repeat(3,1fr)/repeat(4,1fr);gap:2.4cqmin;height:100%}@media(max-aspect-ratio:1/1){.grid{grid-template:repeat(4,1fr)/repeat(3,1fr)}}
+.tile{border:0;border-radius:5.6cqmin;background:var(--tile);color:var(--fg);font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4cqmin;padding:2cqmin;min-width:0;min-height:0;cursor:pointer;transition:background .25s,color .25s}
+.tile:active{transform:scale(.97)}
+.tile.on{background:var(--act);color:var(--actfg)}
+.tile b{font-size:2.7cqmin;font-weight:600;text-align:center;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile small{font-size:2.3cqmin;font-weight:500;color:var(--mute);font-variant-numeric:tabular-nums;text-align:center}
+.tile.on small{color:inherit;opacity:.7}
+.ico{width:7.4cqmin;height:7.4cqmin;margin-bottom:.6cqmin}
+#k_home .ico{width:11cqmin;height:11cqmin;margin:0}
+.tile.clk{background:none;padding:0}
+.clk svg{width:100%;height:100%}
+.sh,.big{position:absolute;inset:0;display:none;z-index:3}
+.sh{background:var(--scr);padding:5cqmin;flex-direction:column;overflow:auto}
+.sh.open,.big.open{display:flex}.sh>*{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:3cqmin}
+.hd h2{margin:0;font-size:max(20px,4.6cqmin);font-weight:700}
+.link{background:none;border:0;color:var(--actfg);font:600 max(16px,3cqmin) inherit;font-family:inherit;cursor:pointer;padding:1cqmin}
+.row{display:flex;gap:2cqmin;margin-bottom:2cqmin}
+.in{flex:1;min-width:0;border:0;border-radius:3cqmin;background:var(--tile);color:var(--fg);font:max(16px,3.2cqmin) inherit;font-family:inherit;padding:2.4cqmin 3cqmin;outline:none;-webkit-user-select:text;user-select:text}
+.pill{border:0;border-radius:3cqmin;background:var(--actfg);color:var(--scr);font:600 max(16px,3cqmin) inherit;font-family:inherit;padding:0 4cqmin;cursor:pointer}
+.in:focus-visible,.pill:focus-visible,.link:focus-visible,.tile:focus-visible{outline:2px solid var(--actfg)}
+ul{list-style:none;margin:1cqmin 0 0;padding:0}
+li{display:flex;align-items:center;gap:3cqmin;padding:2.4cqmin 0;border-top:1px solid var(--line);font-size:max(17px,3.4cqmin)}
+li span{flex:1;word-break:break-word}
+li em{font-style:normal;color:var(--mute);font-size:max(14px,2.8cqmin);font-variant-numeric:tabular-nums;white-space:nowrap}
+li.d span{color:var(--mute);text-decoration:line-through}
+.chk{width:5cqmin;height:5cqmin;min-width:24px;min-height:24px;border-radius:50%;border:2px solid var(--mute);background:none;padding:0;color:#fff;font-size:14px;cursor:pointer;flex:none}
+li.d .chk{background:var(--actfg);border-color:var(--actfg);color:var(--scr)}
+.x{background:none;border:0;color:var(--mute);font-size:max(22px,4cqmin);cursor:pointer;padding:0 1cqmin}
+.empty{color:var(--mute);text-align:center;padding:5cqmin 0;font-size:max(16px,3cqmin)}
+.bar{height:6px;border-radius:3px;background:var(--actfg);min-width:3px;margin-top:5px}
+.big{flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(165deg,#ffb3c7,#ff7aa8 52%,#c58bff);color:#fff;text-align:center;cursor:pointer}
+#bc{font-size:30cqmin;font-weight:700;letter-spacing:-.04em;line-height:1;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+#bd{font-size:3.8cqmin;font-weight:500;margin-top:1.5cqmin;text-transform:capitalize}
+#bt{font-size:7cqmin;font-weight:300;margin-top:3cqmin;font-variant-numeric:tabular-nums;min-height:8cqmin}
+#bx{font-size:3.2cqmin;font-weight:500;opacity:.85;margin-top:1cqmin}
+</style>
+</head>
+<body>
+<div class="dev"><div class="scr">
+  <div class="grid" id="grid"></div>
+  <div class="sh" id="sh">
+    <div class="hd"><h2 id="shT"></h2><button class="link" id="shX">Gata</button></div>
+    <div id="boxT">
+      <div class="row"><input class="in" id="new" placeholder="Task nou" aria-label="Task nou"><button class="pill" id="add">Adaugă</button></div>
+      <ul id="list"></ul>
+      <button class="link" id="clear">Șterge bifate</button>
+    </div>
+    <div id="boxE">
+      <div class="row"><input class="in" id="en" placeholder="Examen (ex: Mate)" aria-label="Nume examen"><input class="in" id="ed" type="date" aria-label="Data" style="flex:none;width:34%"><button class="pill" id="ea">Adaugă</button></div>
+      <ul id="exl"></ul>
+    </div>
+    <div id="boxS"><ul id="stl"></ul></div>
+  </div>
+  <div class="big" id="big"><div id="bc">--:--</div><div id="bd"></div><div id="bt"></div><div id="bx"></div></div>
+</div></div>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+function ld(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function pad(n){return n<10?'0'+n:''+n}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function dk(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fh(m){var h=Math.floor(m/60);return h?h+' h '+pad(m%60)+' min':m+' min'}
+
+var P={timer:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M9.5 3h5"/>',cup:'<path d="M5 9h11v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v2M12 3v2"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',home:'<path d="M3 11.5L12 4l9 7.5M5.5 10v9.5h13V10"/><rect x="10" y="13" width="4" height="6.5" rx="1"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',bars:'<path d="M5 20v-8M12 20V5M19 20V9"/>',next:'<circle cx="12" cy="12" r="9"/><path d="M10 8.5l4 3.5-4 3.5"/>'};
+function ic(n){return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+P[n]+'</svg>'}
+
+var nums='';for(var i=1;i<=12;i++){var a=i*Math.PI/6;nums+='<text x="'+(50+37*Math.sin(a)).toFixed(1)+'" y="'+(53-37*Math.cos(a)).toFixed(1)+'" text-anchor="middle" font-size="8" font-weight="500" fill="var(--actfg)">'+i+'</text>'}
+var clockSvg='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="var(--scr)" stroke="var(--line)"/>'+nums+'<line id="hh" x1="50" y1="50" x2="50" y2="29" stroke="var(--actfg)" stroke-width="4" stroke-linecap="round"/><line id="mh" x1="50" y1="50" x2="50" y2="17" stroke="var(--actfg)" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="50" r="2.6" fill="var(--actfg)"/></svg>';
+var T=[['clk'],['f25','timer','Focus','25 min'],['b5','cup','Pauză','5 min'],['tasks','check','Azi',''],['home','home','',''],['f50','timer','Focus','50 min'],['ex','cal','Examene',''],['stat','bars','Studiu azi',''],['next','next','',''],['f90','timer','Focus','90 min'],['b15','cup','Pauză','15 min'],['sim','timer','Simulare','3 ore']];
+T.forEach(function(t){
+  var e=document.createElement(t[0]==='clk'?'div':'button');
+  e.id='k_'+t[0];e.className='tile'+(t[0]==='clk'?' clk':'');
+  e.innerHTML=t[0]==='clk'?clockSvg:ic(t[1])+'<b>'+t[2]+'</b><small>'+t[3]+'</small>';
+  $('grid').appendChild(e);
+});
+function setT(id,a,b,on){var e=$('k_'+id);e.querySelector('b').textContent=a;e.querySelector('small').textContent=b;e.classList.toggle('on',!!on)}
+
+// Exams (editable, saved on this iPad)
+var ex=ld('ex',null);
+if(ex===null){ex=[{n:'Simulare Bac',d:'2027-03-22'},{n:'Competențe',d:'2027-04-12'},{n:'Bac: Română',d:'2027-06-14'}];sv('ex',ex)}
+function daysTo(s){var p=s.split('-'),t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(+p[0],+p[1]-1,+p[2])-t)/864e5)}
+function nextEx(){var b=null;ex.forEach(function(x){var n=daysTo(x.d);if(n>=0&&(!b||n<b.n))b={x:x,n:n}});return b}
+function zi(n){return n===0?'azi':n===1?'mâine':n+' zile'}
+function drawEx(){
+  var b=nextEx();
+  setT('ex',b?b.x.n:'Examene',b?zi(b.n):'Adaugă date',false);
+  $('bx').textContent=b?b.x.n+' · '+zi(b.n):'';
+  var s=ex.slice().sort(function(a,c){return a.d<c.d?-1:1});
+  $('exl').innerHTML=s.length?s.map(function(x){var n=daysTo(x.d),p=x.d.split('-');return '<li><span>'+esc(x.n)+'</span><em>'+p[2]+'.'+p[1]+'.'+p[0]+' · '+(n<0?'trecut':zi(n))+'</em><button class="x" data-e="'+ex.indexOf(x)+'" aria-label="Șterge">×</button></li>'}).join(''):'<div class="empty">Niciun examen adăugat.</div>';
+}
+$('ea').onclick=function(){var n=$('en').value.trim(),d=$('ed').value;if(!n||!d)return;ex.push({n:n,d:d});sv('ex',ex);$('en').value='';$('ed').value='';drawEx()};
+$('exl').addEventListener('click',function(e){var i=e.target.getAttribute('data-e');if(i===null)return;ex.splice(i,1);sv('ex',ex);drawEx()});
+
+// Clock
+function tick(){
+  var d=new Date(),h=d.getHours(),m=d.getMinutes();
+  $('hh').setAttribute('transform','rotate('+((h%12)*30+m*.5)+' 50 50)');
+  $('mh').setAttribute('transform','rotate('+(m*6)+' 50 50)');
+  $('bc').textContent=pad(h)+':'+pad(m);
+  $('bd').textContent=d.toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'});
+}
+tick();setInterval(function(){tick();drawEx()},10000);
+
+// Keep screen on
+var lock=null;
+function wake(){try{if(navigator.wakeLock&&!lock){navigator.wakeLock.request('screen').then(function(l){lock=l;l.addEventListener('release',function(){lock=null})}).catch(function(){})}}catch(e){}}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)wake()});
+
+// Sound
+var ctx=null;
+function beep(){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();for(var i=0;i<3;i++){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;o.connect(g);g.connect(ctx.destination);var t=ctx.currentTime+i*.5;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.4,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.start(t);o.stop(t+.42)}}catch(e){}}
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ro-RO';speechSynthesis.speak(u)}catch(e){}}
+
+// Study log
+function today(){return ld('study',{})[dk(new Date())]||0}
+function addMin(n){if(n<=0)return;var L=ld('study',{}),k=dk(new Date());L[k]=(L[k]||0)+n;sv('study',L);drawStat()}
+function drawStat(){setT('stat','Studiu azi',fh(today()),false)}
+function drawWeek(){
+  var L=ld('study',{}),rows=[],mx=1,tot=0;
+  for(var i=0;i<7;i++){var d=new Date();d.setDate(d.getDate()-i);var m=L[dk(d)]||0;tot+=m;mx=Math.max(mx,m);rows.push([i?d.toLocaleDateString('ro-RO',{weekday:'long'}):'Azi',m])}
+  $('stl').innerHTML=rows.map(function(r){return '<li style="display:block"><div style="display:flex;justify-content:space-between"><span style="text-transform:capitalize">'+r[0]+'</span><em>'+fh(r[1])+'</em></div><div class="bar" style="width:'+Math.round(r[1]/mx*100)+'%"></div></li>'}).join('')+'<li style="justify-content:space-between"><span>Total 7 zile</span><em>'+fh(tot)+'</em></li>';
+}
+
+// Timer
+var S=ld('tm',{end:0,key:''}),iv=null,M={f25:{m:25,f:1,n:'Focus',l:'25 min'},b5:{m:5,f:0,n:'Pauză',l:'5 min'},f50:{m:50,f:1,n:'Focus',l:'50 min'},f90:{m:90,f:1,n:'Focus',l:'90 min'},b15:{m:15,f:0,n:'Pauză',l:'15 min'},sim:{m:180,f:1,n:'Simulare',l:'3 ore'}};
+function fmt(s){return pad(Math.floor(s/60))+':'+pad(s%60)}
+function upd(){
+  var left=S.end?Math.max(0,Math.round((S.end-Date.now())/1000)):0;
+  for(var k in M){var on=S.end&&S.key===k;setT(k,M[k].n,on?fmt(left):M[k].l,on)}
+  $('bt').textContent=S.end?fmt(left):'';
+  if(S.end&&left<=0)finish();
+}
+function run(){clearInterval(iv);iv=setInterval(upd,500);upd()}
+function start(k){
+  var c=M[k];S={end:Date.now()+c.m*60000,key:k,dur:c.m,st:Date.now(),f:c.f};sv('tm',S);
+  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){}
+  run();
+}
+function stop(done){
+  if(S.end&&S.f)addMin(done?S.dur:Math.min(S.dur,Math.floor((Date.now()-S.st)/60000)));
+  S={end:0,key:''};sv('tm',S);clearInterval(iv);iv=null;upd();
+}
+function finish(){var f=S.f;stop(true);beep();say(f?'Sesiune încheiată. Fă o pauză.':'Pauza s-a terminat. Înapoi la învățat.')}
+if(S.end){if(S.end<=Date.now())stop(S.f?true:false);else run()}else upd();
+
+// Tasks
+var day=new Date().toDateString(),tasks=ld('tasks',[]);
+if(ld('day','')!==day){tasks=tasks.filter(function(t){return !t.done});sv('day',day);sv('tasks',tasks)}
+function draw(){
+  var left=tasks.filter(function(t){return !t.done});
+  setT('tasks','Azi',left.length?left.length+(left.length===1?' task rămas':' taskuri rămase'):'Nimic de făcut',false);
+  var n=left[0],e=$('k_next');
+  e.querySelector('b').textContent=n?n.text:'Gata pe azi';
+  e.querySelector('small').textContent=n?'Atinge ca să bifezi':'Bravo!';e.classList.toggle('on',!n);
+  $('list').innerHTML=tasks.length?tasks.map(function(t,i){return '<li class="'+(t.done?'d':'')+'"><button class="chk" data-t="'+i+'" aria-label="Bifează">'+(t.done?'✓':'')+'</button><span>'+esc(t.text)+'</span><button class="x" data-d="'+i+'" aria-label="Șterge">×</button></li>'}).join(''):'<div class="empty">Nimic planificat. Adaugă primul task.</div>';
+}
+function save(){sv('tasks',tasks);draw()}
+function add(){var v=$('new').value.trim();if(!v)return;tasks.push({text:v,done:false});$('new').value='';save()}
+$('add').onclick=add;
+$('new').addEventListener('keydown',function(e){if(e.key==='Enter')add()});
+$('list').addEventListener('click',function(e){var t=e.target.getAttribute('data-t'),d=e.target.getAttribute('data-d');if(t!==null)tasks[t].done=!tasks[t].done;else if(d!==null)tasks.splice(d,1);else return;save()});
+$('clear').onclick=function(){tasks=tasks.filter(function(t){return !t.done});save()};
+
+// Sheets + big view
+var TT={t:'Azi',e:'Examene',s:'Ultimele 7 zile'};
+function openSh(w){$('shT').textContent=TT[w];['T','E','S'].forEach(function(k){$('box'+k).style.display=k.toLowerCase()===w?'block':'none'});if(w==='s')drawWeek();$('sh').classList.add('open')}
+function closeSh(){$('sh').classList.remove('open')}
+function showBig(){closeSh();$('big').classList.add('open')}
+$('shX').onclick=closeSh;
+$('big').onclick=function(){$('big').classList.remove('open')};
+$('grid').addEventListener('click',function(e){
+  var t=e.target.closest('.tile');if(!t)return;
+  var id=t.id.slice(2);wake();
+  if(M[id]){if(S.end&&S.key===id)stop(false);else start(id)}
+  else if(id==='tasks')openSh('t');
+  else if(id==='ex')openSh('e');
+  else if(id==='stat')openSh('s');
+  else if(id==='home'||id==='clk')showBig();
+  else if(id==='next'){for(var i=0;i<tasks.length;i++){if(!tasks[i].done){tasks[i].done=true;break}}save()}
+});
+
+// After 2 min of no touch, show the big clock
+var idle;
+function bump(){clearTimeout(idle);idle=setTimeout(function(){if(!$('sh').classList.contains('open'))showBig()},120000)}
+document.addEventListener('pointerdown',function(){bump();wake()});
+bump();wake();draw();drawEx();drawStat();
+})();
+</script>
+</body>
+</html>
